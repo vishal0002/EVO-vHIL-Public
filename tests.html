@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080c14" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+  <title>Test Suite — EVO vHIL</title>
+  <meta name="author" content="Vishal Bagade">
+  <meta name="description" content="The BMS firmware runs on a simulated STM32F405 in Renode while 83 fault-injection checks and 209 unit checks assert its safety behaviour.">
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://evovhil.com/tests.html" />
+
+  <!-- Redirect GitHub → domain -->
+  <script>
+    if (location.hostname.includes("github.io")) {
+      location.replace("https://evovhil.com" + location.pathname + location.search + location.hash);
+    }
+  </script>
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Test Suite — EVO vHIL" />
+  <meta property="og:description" content="The BMS firmware runs on a simulated STM32F405 in Renode while 83 fault-injection checks and 209 unit checks assert its safety behaviour." />
+  <meta property="og:url" content="https://evovhil.com/tests.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="EVO vHIL" />
+  <meta property="og:image" content="https://evovhil.com/og.png" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Test Suite — EVO vHIL">
+  <meta name="twitter:description" content="The BMS firmware runs on a simulated STM32F405 in Renode while 83 fault-injection checks and 209 unit checks assert its safety behaviour.">
+  <meta name="twitter:image" content="https://evovhil.com/og.png">
+
+  <!-- Favicon -->
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+
+  <!-- Styles -->
+  <link rel="preload" href="/fonts/rajdhani-700.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/source-serif-4-300.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EVS54RD7KM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-EVS54RD7KM');
+  </script>
+
+  <!-- GoatCounter -->
+  <script data-goatcounter="https://evo-vhil.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Test Suite — EVO vHIL",
+    "author": {
+      "@type": "Person",
+      "name": "Vishal Bagade"
+    },
+    "url": "https://evovhil.com/tests.html",
+    "description": "Automated Renode fault-injection and unit tests for the EVO 84S BMS firmware."
+  }
+  </script>
+  <script src="/evo.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="scanline"></div>
+<nav>
+    <div class="nav-inner">
+    <a href="/" class="nav-logo">
+      <span class="dot"></span> EVO vHIL
+    </a>
+    <button class="nav-hamburger" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="/">Home</a>
+      <a href="/architecture.html">Architecture</a>
+      <a href="/dashboard.html">Dashboard</a>
+      <a href="/safety.html">Safety</a>
+      <a href="/validation.html">Validation</a>
+      <a href="/proof.html">Proof</a>
+      <a href="/fullpaper.html">White Paper</a>
+      <a href="/about.html">About</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+<div class="page-hero">
+  <div class="container">
+    <div class="page-tag">Test Suite</div>
+    <h1>292 Automated Checks<br><span style="color:var(--amber)">on the Real BMS Firmware</span></h1>
+    <p class="mt-2" style="max-width:60ch; font-size:1.05rem;">The 84S BMS firmware boots in <a href="https://renode.io/" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);">Renode</a> on a simulated STM32F405, wired to digital twins of its chips. Scripts inject faults and check what the firmware actually does: the fault code it raises, the contactor pins it drives, and how fast.</p>
+  </div>
+</div>
+
+<section class="section" style="padding-bottom:1rem;">
+  <div class="container">
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-val">83</div><div class="stat-label">Fault-Injection Checks</div></div>
+      <div class="stat"><div class="stat-val">209</div><div class="stat-label">On-Target Unit Checks</div></div>
+      <div class="stat"><div class="stat-val">14</div><div class="stat-label">Simulated Devices</div></div>
+      <div class="stat"><div class="stat-val">84</div><div class="stat-label">Modelled LFP Cells</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Suites</div>
+      <h2 class="section-title">What Gets Tested</h2>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-icon">🛡️</span>
+        <div class="card-title">Safety Scenarios · 34 checks</div>
+        <div class="card-body">Cell over- and under-voltage with debounce, over-temperature, lost thermistors, cell-sum vs pack-voltage plausibility, precharge timeout and too-fast precharge, stale cell data, and fault-clear rules.</div>
+      </div>
+      <div class="card">
+        <span class="card-icon">⚖️</span>
+        <div class="card-title">Pack &amp; Balancing · 16 checks</div>
+        <div class="card-body">A closed-loop 84-cell pack model fed by the firmware's own balancing commands: active balancing into the 12 V pack, passive bleed fallback, charge accounting, and balancing behaviour during a fault.</div>
+      </div>
+      <div class="card">
+        <span class="card-icon">📡</span>
+        <div class="card-title">CAN, EEPROM &amp; Sensors · 33 checks</div>
+        <div class="card-body">CAN telemetry and VCU heartbeat timeout, crash IMU setup, slave thermistors and open sense wires, settings that survive a reboot, corrupt-EEPROM detection, and login lockout.</div>
+      </div>
+      <div class="card">
+        <span class="card-icon">🧪</span>
+        <div class="card-title">Unit Tests · 209 checks</div>
+        <div class="card-body">21 test groups run on the simulated MCU: LTC6811 command and PEC encoding, cell limits, plausibility, precharge logic, state of charge and health, cold-charge limits, the balance planner, and authentication.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Examples</div>
+      <h2 class="section-title">Inject, Then Assert</h2>
+    </div>
+    <p class="section-lead">A sample of the scenarios. Each one passes only if the firmware reaches the exact state and fault code expected.</p>
+    <div class="diagram-wrap">
+      <table class="fault-table">
+        <thead>
+          <tr><th>Injected</th><th>Expected firmware response</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong style="color:var(--text-hi)">Two 3.70 V cell samples</strong></td><td>No fault yet (debounce holds)</td></tr>
+          <tr><td><strong style="color:var(--text-hi)">Third 3.70 V sample</strong></td><td>Cell overvoltage fault, all contactors open</td></tr>
+          <tr><td><strong style="color:var(--text-hi)">Fault clear while the cell is still high</strong></td><td>Fault trips again at once</td></tr>
+          <tr><td><strong style="color:var(--text-hi)">Fault clear with ignition on</strong></td><td>Refused, stays in fault</td></tr>
+          <tr><td><strong style="color:var(--text-hi)">Pack voltage 50 V below the cell sum</strong></td><td>Plausibility fault</td></tr>
+          <tr><td><strong style="color:var(--text-hi)">Precharge never confirms within 3 s</strong></td><td>Precharge fault, contactors open</td></tr>
+          <tr><td><strong style="color:var(--text-hi)">Precharge "done" in under 50 ms</strong></td><td>Rejected as implausible, precharge fault</td></tr>
+          <tr><td><strong style="color:var(--text-hi)">Cell monitor link hangs for 600 ms</strong></td><td>Stale-data fault, then clean recovery when the link returns</td></tr>
+          <tr><td><strong style="color:var(--text-hi)">VCU heartbeat stops while driving</strong></td><td>VCU timeout fault, contactors open</td></tr>
+          <tr><td><strong style="color:var(--text-hi)">Open sense wire on a slave board</strong></td><td>Open-wire fault flagging that cell</td></tr>
+          <tr><td><strong style="color:var(--text-hi)">Corrupted EEPROM settings</strong></td><td>Fault at boot, bad settings not applied</td></tr>
+          <tr><td><strong style="color:var(--text-hi)">Five wrong login tokens</strong></td><td>Locked out, even the right token is refused</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Simulated Hardware</div>
+      <h2 class="section-title">Digital Twins</h2>
+    </div>
+    <p class="section-lead">Custom Renode models written in C#, so the firmware talks to the same registers and buses it uses on the board.</p>
+    <ul class="feature-list mt-3">
+      <li><span class="icon">🔋</span><span><strong>LTC6811 daisy chain:</strong> 7 × 12-cell monitors over isoSPI, with an 84-cell LFP pack model, aux inputs and open-wire checks</span></li>
+      <li><span class="icon">⚖️</span><span><strong>LTC3300:</strong> active balancer for the 12 V pack, protocol checked frame by frame</span></li>
+      <li><span class="icon">💥</span><span><strong>ISM330DHCX:</strong> crash-detection IMU</span></li>
+      <li><span class="icon">💾</span><span><strong>M24M02 EEPROMs:</strong> settings and fault log storage</span></li>
+      <li><span class="icon">🧩</span><span><strong>STM32F4 peripherals:</strong> SPI, DMA, ADC, I2C and CRC models with the timing the firmware depends on</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Pass / Fail</div>
+      <h2 class="section-title">No Judgement Calls</h2>
+    </div>
+    <div class="callout cyan mt-2">
+      <h4 style="margin-bottom:0.5rem;">Every check or nothing</h4>
+      <p>Each suite runs headless and writes a log that ends in a line like <code>34 checks, 0 failed</code>. A run passes only when that count is zero. The suites sit alongside a zero-warning build, a check that release images carry no test hooks, and a check of the KiCad netlists against the firmware's pin assumptions.</p>
+    </div>
+    <div class="mt-3">
+      <a href="/validation.html" class="btn btn-primary">Validation Approach</a>
+      <a href="/proof.html" class="btn btn-outline">View Proof</a>
+    </div>
+  </div>
+</section>
+
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">EVO vHIL</div>
+      <div class="footer-meta mt-1">Test Suite · Renode vHIL</div>
+    </div>
+    <nav class="footer-nav">
+      <a href="/dashboard.html">Dashboard</a>
+      <a href="/validation.html">← Validation</a>
+      <a href="/proof.html">Proof →</a>
+      <a href="/about.html">About</a>
+    </nav>
+  </div>
+  <div class="evo-family" role="navigation" aria-label="EVO sites">
+    <span class="evo-family-label">EVO family</span>
+    <a href="https://evovhil.com/" aria-current="page">EVO vHIL</a>
+    <a href="https://bms.evovhil.com/">BMS</a>
+    <a href="https://nxfs.evovhil.com/">NXFS</a>
+    <a href="https://vishal.evovhil.com/">Vishal Bagade</a>
+    <span class="evo-family-copy">&copy; 2026 Vishal Bagade</span>
+  </div>
+</footer>
+  <script>
+let testsScroll = false;
+
+window.addEventListener("scroll", () => {
+  if (!testsScroll && window.scrollY > document.body.scrollHeight * 0.6) {
+    testsScroll = true;
+
+    fetch("https://evo-vhil.goatcounter.com/count", {
+      method: "POST",
+      body: JSON.stringify({
+        path: location.pathname + "#tests-deep",
+        event: true
+      })
+    });
+  }
+});
+</script>
+<script>
+// ── Hamburger nav toggle ──────────────────────────────────────
+const navToggle = document.getElementById('navToggle');
+const navLinks  = document.getElementById('navLinks');
+if (navToggle && navLinks) {
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.classList.toggle('open', isOpen);
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+  // Close on link click (mobile)
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      navToggle.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+  // Close on outside click
+  document.addEventListener('click', e => {
+    if (!navToggle.contains(e.target) && !navLinks.contains(e.target)) {
+      navLinks.classList.remove('open');
+      navToggle.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+}
+</script>
+
+</body>
+</html>

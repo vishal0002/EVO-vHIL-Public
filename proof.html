@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080c14" />
+  <meta name="color-scheme" content="dark" />
   <title>Proof of Execution — EVO vHIL</title>
   <meta name="description" content="Proof of execution for EVO vHIL: real system traces and fault injection runs, with every stage of the data flow verified end to end.">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -11,9 +13,12 @@
   <meta property="og:description" content="Live system traces and real faults from the EVO vHIL platform, verified end to end.">
   <meta property="og:url" content="https://evovhil.com/proof.html">
   <meta property="og:type" content="article">
+  <meta property="og:site_name" content="EVO vHIL" />
   <meta property="og:image" content="https://evovhil.com/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://evovhil.com/og.png">
+  <link rel="preload" href="/fonts/rajdhani-700.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/source-serif-4-300.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="style.css" />
   <style>
     .terminal {
@@ -153,8 +158,10 @@
       letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.4rem;
     }
   </style>
+  <script src="/evo.js" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="scanline"></div>
 <nav>
     <div class="nav-inner">
@@ -176,6 +183,8 @@
     </div>
   </div>
 </nav>
+
+<main id="main">
 
 <div class="page-hero">
   <div class="container">
@@ -211,7 +220,7 @@
         <span class="terminal-title">Android Emulator · Automotive_1408p_landscape · AAOS Dashboard UI</span>
         <div class="terminal-status"><span class="live-dot"></span>HIL Pipeline Active</div>
       </div>
-      <img src="images/milestone.png" alt="Android Automotive dashboard showing synced HIL pipeline">
+      <img src="images/milestone.png" alt="Android Automotive dashboard showing synced HIL pipeline" width="967" height="575" loading="lazy" decoding="async">
         </div>
 
     <!-- ANNOTATION CALLOUTS -->
@@ -276,7 +285,7 @@
         <span class="terminal-title">VCU daemon boot · fault triggers</span>
         <div class="terminal-status"><span class="live-dot"></span>HIL mode activation</div>
       </div>
-      <img src="images/t1.png" alt="EVO vHIL VCU daemon boot and fault injection terminal output">
+      <img src="images/t1.png" alt="EVO vHIL VCU daemon boot and fault injection terminal output" width="1536" height="1024" loading="lazy" decoding="async">
       </div>
 
         <div class="callout cyan mt-3 mb-3">
@@ -342,7 +351,7 @@
         <span class="terminal-title">Black-box fault log — timestamped SYS_KILL events with powertrain snapshot</span>
         <div class="terminal-status"><span class="live-dot"></span>Black-box</div>
       </div>
-      <img src="images/t2.png" alt="EV BMS black box fault log with thermal shutdown event">
+      <img src="images/t2.png" alt="EV BMS black box fault log with thermal shutdown event" width="1920" height="554" loading="lazy" decoding="async">
       </div>
 
         <div class="callout amber mt-3 mb-3">
@@ -401,7 +410,7 @@
         <span class="terminal-title">adb shell netcat — live UDP state frames from VCU daemon</span>
         <div class="terminal-status"><span class="live-dot"></span>VCU daemon</div>
       </div>
-      <img src="images/t3.png" alt="VCU UDP state stream showing fault recovery from thermal shutdown">
+      <img src="images/t3.png" alt="VCU UDP state stream showing fault recovery from thermal shutdown" width="1483" height="258" loading="lazy" decoding="async">
       </div>
 
         <div class="callout cyan mt-3 mb-3">
@@ -498,7 +507,7 @@
         <span class="terminal-title">Renode USART1 — raw CAN frames from BMS C firmware on simulated MCU</span>
         <div class="terminal-status"><span class="live-dot"></span>Renode USART1</div>
       </div>
-      <img src="images/t4.png" alt="Renode USART CAN output from simulated BMS firmware">
+      <img src="images/t4.png" alt="Renode USART CAN output from simulated BMS firmware" width="1536" height="1024" loading="lazy" decoding="async">
       </div>
 
         <div class="callout cyan mt-3 mb-3">
@@ -601,6 +610,8 @@
   </div>
 </section>
 
+</main>
+
 <footer>
   <div class="footer-inner">
     <div>
@@ -612,6 +623,14 @@
       <a href="/dashboard.html">Dashboard</a>
       <a href="fullpaper.html">White Paper →</a>
     </nav>
+  </div>
+  <div class="evo-family" role="navigation" aria-label="EVO sites">
+    <span class="evo-family-label">EVO family</span>
+    <a href="https://evovhil.com/" aria-current="page">EVO vHIL</a>
+    <a href="https://bms.evovhil.com/">BMS</a>
+    <a href="https://nxfs.evovhil.com/">NXFS</a>
+    <a href="https://vishal.evovhil.com/">Vishal Bagade</a>
+    <span class="evo-family-copy">&copy; 2026 Vishal Bagade</span>
   </div>
 </footer>
 </body>

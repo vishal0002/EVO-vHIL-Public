@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
+<meta name="theme-color" content="#080c14" />
+<meta name="color-scheme" content="dark" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>EVO vHIL — Live Simulation Dashboard</title>
 <meta name="description" content="Live EVO vHIL simulation dashboard: control the virtual EV powertrain and watch live VCU and BMS telemetry.">
@@ -11,6 +13,7 @@
 <meta property="og:description" content="Drive the virtual EV powertrain and watch live telemetry from the EVO vHIL simulation.">
 <meta property="og:url" content="https://evovhil.com/dashboard.html">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="EVO vHIL" />
 <meta property="og:image" content="https://evovhil.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://evovhil.com/og.png">
@@ -28,7 +31,7 @@
   
   trackEvent("view_dashboard"); // Track on load
 </script>
-<script data-goatcounter="https://evo-vhil.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://evo-vhil.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
@@ -283,6 +286,14 @@ body.spectate-mode #panelControls::after {
   .nav-toggle { display:flex; }
   .nav-links { position:absolute; top:48px; right:0; background:var(--bg-card); border:1px solid var(--border); flex-direction:column; padding:20px; display:none; z-index:20; }
   .nav-links.open { display:flex; }
+}
+/* Small phones: keep the top bar inside the screen */
+@media (max-width: 600px) {
+  .tb-logo { padding:0 10px; font-size:0.82rem; letter-spacing:0.06em; }
+  #statusBanner { font-size:0.72rem; gap:6px; }
+  #sessionTimer { padding:0 10px; font-size:0.95rem; }
+  #wsIndicator { display:none; }
+  .nav-toggle { padding:0 12px; }
 }
 </style>
 </head>

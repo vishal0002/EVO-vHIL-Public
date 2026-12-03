@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080c14" />
+  <meta name="color-scheme" content="dark" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
 
   <title>Validation — EVO vHIL</title>
@@ -24,6 +26,7 @@
   <meta property="og:description" content="Deterministic fault injection for EV systems. Replay, automate, and validate safety logic without hardware." />
   <meta property="og:url" content="https://evovhil.com/validation.html" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="EVO vHIL" />
   <meta property="og:image" content="https://evovhil.com/og.png" />
 
   <!-- Twitter -->
@@ -36,6 +39,8 @@
   <link rel="icon" href="/favicon.ico" type="image/x-icon">
 
   <!-- Styles -->
+  <link rel="preload" href="/fonts/rajdhani-700.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/source-serif-4-300.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="style.css" />
 
   <!-- GA4 -->
@@ -48,7 +53,7 @@
   </script>
 
   <!-- GoatCounter -->
-  <script data-goatcounter="https://evo-vhil.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script data-goatcounter="https://evo-vhil.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -64,8 +69,10 @@
     "description": "Deterministic fault injection and CI-based validation for EV systems."
   }
   </script>
+  <script src="/evo.js" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="scanline"></div>
 <nav>
     <div class="nav-inner">
@@ -87,6 +94,8 @@
     </div>
   </div>
 </nav>
+
+<main id="main">
 
 <div class="page-hero">
   <div class="container">
@@ -340,6 +349,8 @@
   </div>
 </section>
 
+</main>
+
 <footer>
   <div class="footer-inner">
     <div>
@@ -352,6 +363,14 @@
       <a href="/proof.html">Proof →</a>
       <a href="/about.html">About</a>
     </nav>
+  </div>
+  <div class="evo-family" role="navigation" aria-label="EVO sites">
+    <span class="evo-family-label">EVO family</span>
+    <a href="https://evovhil.com/" aria-current="page">EVO vHIL</a>
+    <a href="https://bms.evovhil.com/">BMS</a>
+    <a href="https://nxfs.evovhil.com/">NXFS</a>
+    <a href="https://vishal.evovhil.com/">Vishal Bagade</a>
+    <span class="evo-family-copy">&copy; 2026 Vishal Bagade</span>
   </div>
 </footer>
   <script>

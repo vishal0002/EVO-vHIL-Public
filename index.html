@@ -22,6 +22,8 @@
   </script>
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080c14" />
+  <meta name="color-scheme" content="dark" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
 
   <title>EVO vHIL — Virtual Validation for High-Voltage EV Powertrains</title>
@@ -63,6 +65,8 @@ function trackEvent(name, params = {}) {
 
   <meta property="og:type" content="article" />
 
+  <meta property="og:site_name" content="EVO vHIL" />
+
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
@@ -70,11 +74,14 @@ function trackEvent(name, params = {}) {
   <meta name="twitter:description" content="Full-stack EV validation using virtual HIL, Renode, and production firmware.">
 
   <!-- Styles -->
+  <link rel="preload" href="/fonts/rajdhani-700.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/source-serif-4-300.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="style.css" />
 
   <!-- GoatCounter (keep last) -->
-  <script data-goatcounter="https://evo-vhil.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script data-goatcounter="https://evo-vhil.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
+  <script src="/evo.js" defer></script>
 </head>
 <script>
 let startTime = Date.now();
@@ -95,6 +102,7 @@ window.addEventListener("beforeunload", function () {
 });
 </script>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="scanline"></div>
 
 <!-- ── NAV ── -->
@@ -121,6 +129,8 @@ window.addEventListener("beforeunload", function () {
     </div>
   </div>
 </nav>
+
+<main id="main">
 
 <!-- ── HERO ── -->
 <section class="hero">
@@ -472,6 +482,8 @@ dual-pack energy coordination, and safety-critical state transitions — is now 
 </section>
 
 <!-- ── FOOTER ── -->
+</main>
+
 <footer>
   <div class="footer-inner">
     <div>
@@ -487,6 +499,14 @@ dual-pack energy coordination, and safety-critical state transitions — is now 
       <a href="/fullpaper.html">White Paper</a>
       <a href="/about.html">About</a>
     </nav>
+  </div>
+  <div class="evo-family" role="navigation" aria-label="EVO sites">
+    <span class="evo-family-label">EVO family</span>
+    <a href="https://evovhil.com/" aria-current="page">EVO vHIL</a>
+    <a href="https://bms.evovhil.com/">BMS</a>
+    <a href="https://nxfs.evovhil.com/">NXFS</a>
+    <a href="https://vishal.evovhil.com/">Vishal Bagade</a>
+    <span class="evo-family-copy">&copy; 2026 Vishal Bagade</span>
   </div>
 </footer>
 
